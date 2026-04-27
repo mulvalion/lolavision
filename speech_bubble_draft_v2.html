@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 유리 말풍선 고화질 시안 (v2)</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .preview-box {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.1) 0%, transparent 70%);
+        }
+
+        /* 입체감을 살리기 위해 필터 강도 최적화 */
+        .pink-energy-filter {
+            filter: drop-shadow(0 0 10px rgba(255, 30, 150, 0.4))
+                    drop-shadow(0 0 20px rgba(255, 20, 147, 0.2))
+                    brightness(0.9) /* 밝기를 낮춰 3D 명암 복구 */
+                    contrast(1.3)   /* 대비를 높여 엣지 강조 */
+                    hue-rotate(-5deg);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        img {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        .label {
+            color: #ff1e96;
+            margin-top: 20px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        .note {
+            color: #666;
+            font-size: 12px;
+            margin-top: 10px;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="preview-box">
+            <!-- 시안용 하이엔드 3D 투명 PNG 자산 (안정적인 소스로 교체) -->
+            <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Speech%20balloon/3D/speech_balloon_3d.png" 
+                 alt="3D Glass Speech Bubble Preview" 
+                 class="pink-energy-filter"
+                 onerror="this.src='https://png.pngtree.com/png-vector/20220718/ourmid/pngtree-3d-render-glass-speech-bubble-icon-png-image_5996025.png'">
+        </div>
+        <div class="label">Operational Flexibility</div>
+        <div class="note">
+            ※ 이 시안은 2D SVG가 아닌 **실제 3D 렌더링된 PNG 이미지**입니다.<br>
+            쿨타임 종료 후, 물음표 아이콘과 화각/조명이 완벽히 일치하는 오리지널 자산으로 최종 제작됩니다.
+        </div>
+    </div>
+</body>
+</html>

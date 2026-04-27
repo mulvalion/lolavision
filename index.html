@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LolaVision - Advanced Clinical Intelligence</title>
+    <meta name="description" content="AI research and products that put safety at the frontier.">
+    <style>
+        /* Forced removal of ghost diamond pieces and ALL their pseudo-elements */
+        .d1, .d2, .d3, .d4, .d5, .d6, .d7, .d8, .d9, .diamond-item,
+        .d1::before, .d1::after, .d2::before, .d2::after, .d3::before, .d3::after,
+        .d4::before, .d4::after, .d5::before, .d5::after, .d6::before, .d6::after,
+        .d7::before, .d7::after, .d8::before, .d8::after, .d9::before, .d9::after,
+        .diamond-item::before, .diamond-item::after {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            content: none !important;
+        }
+
+        /* Premium Glassmorphism for Workflow Icon Boxes - Exact Card Match */
+        .workflow-icon-v2 {
+            background: rgba(255, 255, 255, 0.3) !important; /* Constant transparency match */
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+        }
+    </style>
+    <link rel="stylesheet" href="index.css?v=1002.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <script>
+        /**
+         * Inline Security Architecture Switcher
+         * Placed in head to ensure accessibility for early clicks
+         */
+        const securityData = {
+            encryption: {
+                title: "AES-256-GCM Encryption",
+                description: "Every patient photo is encrypted locally using a NIST-approved, military-grade algorithm. GCM mode verifies data integrity simultaneously with encryption — any tampering is automatically detected at the point of decryption.",
+                metricValue: "256-bit",
+                metricLabel: "Military Grade Encryption"
+            },
+            storage: {
+                title: "Fully Local Storage",
+                description: "Patient data is stored exclusively on the institution's local disk. Nothing is transmitted to external servers or cloud services. Every feature operates fully offline — the only exception is license verification.",
+                metricValue: "0",
+                metricLabel: "External Servers"
+            },
+            binding: {
+                title: "Hardware Device Binding",
+                description: "Each license is bound to a unique hardware fingerprint — a combination of hostname, CPU, and memory information. Copying or transferring the software to another device is structurally impossible.",
+                metricValue: "Hardware",
+                metricLabel: "Unique Device Fingerprint"
+            },
+            rbac: {
+                title: "Role-Based Access Control (RBAC)",
+                description: "Administrator and standard user permissions are clearly separated. Sensitive functions — including user account management, audit log access, and system settings — are restricted to administrators only.",
+                metricValue: "Admin",
+                metricLabel: "Role-Based Access Control"
+            },
+            isolation: {
+                title: "Patient Data Isolation",
+                description: "Patient data is completely isolated at the clinician account level. Even on a shared device, no user can view, edit, or delete another account's patient records.",
+                metricValue: "Isolated",
+                metricLabel: "Account-Level Security"
+            }
+        };
+
+
+        function switchSecurityTab(id) {
+            console.log('Shuffle trigger:', id);
+            const securityItems = document.querySelectorAll('.security-item');
+            const cards = document.querySelectorAll('.security-card');
+            
+            // 1. Update List Item Highlights
+            securityItems.forEach(item => {
+                if (item.getAttribute('data-id') === id) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // 2. Shuffle Cards Logic
+            const cardArray = Array.from(cards);
+            const activeCard = cardArray.find(c => c.getAttribute('data-id') === id);
+            
+            if (activeCard) {
+                // Remove all state classes first
+                cards.forEach(c => {
+                    c.classList.remove('card-state-0', 'card-state-1', 'card-state-2', 'card-state-3', 'card-state-4');
+                });
+
+                // Set clicked card to Front (State 0)
+                activeCard.classList.add('card-state-0');
+
+                // Distribute other cards to back states (1 to 4)
+                let backIndex = 1;
+                cardArray.forEach(c => {
+                    if (c.getAttribute('data-id') !== id) {
+                        c.classList.add(`card-state-${backIndex}`);
+                        backIndex++;
+                    }
+                });
+            }
+        }
+    </script>
+</head>
+<body>
+    <header class="transparent">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-symbol"></div>
+                <span class="logo-text">LOLAVISION</span>
+            </div>
+            <nav class="main-nav">
+                <div class="lang-selector">
+                    <button class="lang-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <span>Korean</span>
+                        <span class="arrow-down">▾</span>
+                    </button>
+                    <ul class="lang-dropdown">
+                        <li><a href="#">Korean</a></li>
+                        <li><a href="#">English</a></li>
+                        <li><a href="#">中文</a></li>
+                        <li><a href="#">日本語</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="nav-right">
+                <a href="#" class="btn-try" data-i18n="nav_download">Download Lolavision <span class="arrow-down">▾</span></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-fullscreen first-hero" id="spotlight-section">
+        <div class="hero-bg-container">
+            <div class="hero-bg-image vibe-bg"></div>
+            <div class="light-streak"></div>
+            <div class="noise-overlay"></div>
+        </div>
+        <div class="hero-content-main">
+            <h1 class="hero-main-headline" data-i18n="hero_main_headline">
+                AI Software<br>
+                That Puts Patient Data<br>
+                Protection First.
+            </h1>
+            <p class="hero-main-description" data-i18n="hero_main_description">
+                Protecting patient medical information is a core competitive advantage in future healthcare. LolaVision brings that standard to life through a safer and more systematic way of managing it.
+            </p>
+            <div class="hero-actions">
+                <a href="#" class="btn-minimal" data-i18n="hero_cta_contact">Contact sales <span class="arrow">→</span></a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+
+    <section class="hero-fullscreen why-lola" id="why-lola">
+        <div class="container lola-grid">
+            <div class="lola-left">
+                <div class="why-lola-energy-container" id="lola-visual-engine">
+                    
+                    <div class="trust-icon-wrapper" id="question-wrapper">
+                        <img src="trust_silver_question_mark_original.png" alt="Question Mark" class="trust-icon">
+                        <div class="trust-reflect-container">
+                            <img src="trust_silver_question_mark_original.png" alt="Question Mark Reflection" class="trust-reflect-icon">
+                        </div>
+                    </div>
+
+                    <div class="trust-icon-wrapper visual-hidden" id="folder-wrapper">
+                        <img src="trust_yellow_folder_sharp.png" alt="Yellow Folder" class="trust-icon">
+                        <div class="trust-reflect-container">
+                            <img src="trust_yellow_folder_sharp.png" alt="Yellow Folder Reflection" class="trust-reflect-icon">
+                        </div>
+                    </div>
+
+                    <div class="trust-icon-wrapper visual-hidden" id="shield-wrapper">
+                        <img src="trust_gold_shield_floating_1776666048964.png" alt="Red Shield" class="trust-icon red-filter">
+                        <div class="trust-reflect-container red-filter">
+                            <img src="trust_gold_shield_floating_1776666048964.png" alt="Red Shield Reflection" class="trust-reflect-icon">
+                        </div>
+                    </div>
+
+                    <div class="trust-icon-wrapper visual-hidden" id="face-wrapper">
+                        <img src="trust_blue_face_floating_v2_1776666162776.png" alt="Blue Face" class="trust-icon">
+                        <div class="trust-reflect-container">
+                            <img src="trust_blue_face_floating_v2_1776666162776.png" alt="Blue Face Reflection" class="trust-reflect-icon">
+                        </div>
+                    </div>
+
+                    <div class="trust-icon-wrapper visual-hidden" id="doc-wrapper">
+                        <img src="trust_green_doc_floating_v3_1776668093373.png" alt="Green Document" class="trust-icon">
+                        <div class="trust-reflect-container">
+                            <img src="trust_green_doc_floating_v3_1776668093373.png" alt="Green Document Reflection" class="trust-reflect-icon">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="lola-right">
+                <h2 class="lola-title" data-i18n="why_lola_title">The Security Solution for Patient photo Data</h2>
+                <p class="lola-subtitle" data-i18n="why_lola_subtitle">LolaVision manages visit records, procedure photos, e-consent, encrypted storage, and access control. One seamless workflow, entirely inside your clinic.</p>
+                <div class="toggle-list">
+                    <div class="toggle-item">
+                        <div class="toggle-header">
+                            <h3 data-i18n="toggle_1_title">Compliance & Certification</h3>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div class="toggle-content">
+                            <div class="toggle-inner">
+                                <p data-i18n="toggle_1_desc">Full compliance with MFDS Class II, PIPA, IEC 62304, and ISO 14971 to meet all Korean and international regulatory requirements for medical software.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="toggle-item">
+                        <div class="toggle-header">
+                            <h3 data-i18n="toggle_2_title">Data Security</h3>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div class="toggle-content">
+                            <div class="toggle-inner">
+                                <p data-i18n="toggle_2_desc">Five-layer security architecture featuring AES-256-GCM military-grade encryption, 100% local storage, hardware binding, and RBAC.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="toggle-item">
+                        <div class="toggle-header">
+                            <h3 data-i18n="toggle_3_title">AI Image Processing</h3>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div class="toggle-content">
+                            <div class="toggle-inner">
+                                <p data-i18n="toggle_3_desc">Experience high-precision facial masking using Google MediaPipe 468-point detection and high-speed multi-threaded batch processing.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="toggle-item">
+                        <div class="toggle-header">
+                            <h3 data-i18n="toggle_4_title">Workflow Automation</h3>
+                            <span class="toggle-icon">+</span>
+                        </div>
+                        <div class="toggle-content">
+                            <div class="toggle-inner">
+                                <p data-i18n="toggle_4_desc">Streamline document workflows with automated QR scanning, electronic signatures, and comprehensive audit logs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="releases">
+            <div class="container">
+                <h3 class="section-title" data-i18n="standards_title">Every Standard. Met.</h3>
+                <p class="section-description" data-i18n="standards_subtitle">From MFDS certification to international benchmarks — LolaVision meets every regulatory requirement for medical device software in Korea, built in from the ground up.</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <img src="mfds_icon.png" class="card-icon" alt="MFDS symbol">
+                        <h4 class="card-title" data-i18n="standards_card1_title">MFDS Class II Certified</h4>
+                        <p class="card-excerpt" data-i18n="standards_card1_desc">Designed to meet MFDS SaMD review standards for safety and effectiveness as medical device software.</p>
+                    </div>
+                    <div class="card">
+                        <img src="pipa_icon.png" class="card-icon" alt="PIPA symbol">
+                        <h4 class="card-title" data-i18n="standards_card2_title">PIPA Compliant</h4>
+                        <p class="card-excerpt" data-i18n="standards_card2_desc">Designed to support protection and traceability across the collection, storage, use, and deletion of patient medical information.</p>
+                    </div>
+                    <div class="card">
+                        <img src="iso_icon.png" class="card-icon" alt="IEC/ISO symbol">
+                        <h4 class="card-title" data-i18n="standards_card3_title">IEC 62304 / ISO 14971</h4>
+                        <p class="card-excerpt" data-i18n="standards_card3_desc">Built on international standards for medical device software lifecycle processes and risk management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero-fullscreen security-architecture light-theme" id="security-architecture">
+            <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+                <filter id="remove-white" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values="
+                        1 0 0 0 0
+                        0 1 0 0 0
+                        0 0 1 0 0
+                        -1 -1 -1 1 1" />
+                </filter>
+            </svg>
+            <div class="container relative-z">
+                <h2 class="architecture-main-title" data-i18n="arch_title">Patient Data Protected at Every Layer</h2>
+                <p class="architecture-main-sub" data-i18n="arch_subtitle">LolaVision protects patient data through multiple security layers, including encryption, local storage, access control, and audit logging.</p>
+                
+                <div class="security-layout-v3">
+                    <div class="security-layout-v3-h-lines-top"></div>
+                    <div class="security-layout-v3-h-lines-bottom"></div>
+                    <div class="grid-line-v grid-line-v-edge-left"></div>
+                    <div class="grid-line-v grid-line-v-edge-right"></div>
+                    <div class="grid-line-v grid-line-v-1"></div>
+                    <div class="grid-line-v grid-line-v-2"></div>
+                    <div class="grid-line-h-mid-left"></div>                    <div class="grid-line-h grid-line-h-mid-right"></div>
+                    
+                    <div class="security-col-v3 left-v3">
+                        <div class="block-v3">
+                            <h3 data-i18n="arch_block1_title">Military-Grade Dual Encryption</h3>
+                            <p data-i18n="arch_block1_desc">Every patient image is encrypted locally using NIST-approved AES-256 algorithms. Data remains encrypted both at rest and while moving within your internal network.</p>
+                        </div>
+                        <div class="block-v3">
+                            <h3 data-i18n="arch_block2_title">In-Clinic Local Storage</h3>
+                            <p data-i18n="arch_block2_desc">All patient information is stored only within the clinic’s local environment. LolaVision does not transmit patient data to external servers or cloud storage.</p>
+                        </div>
+                    </div>
+
+                    <div class="center-v3">
+                        <img src="logo_symbol.png" alt="LolaVision Logo" class="lola-logo-center-img">
+                    </div>
+
+                    <div class="security-col-v3 right-v3">
+                        <div class="block-v3">
+                            <h3 data-i18n="arch_block3_title">Strict Access Control</h3>
+                            <p data-i18n="arch_block3_desc">Hardware fingerprinting and role-based access control ensure that only authorized users on approved devices can access system logs and settings.</p>
+                        </div>
+                        <div class="block-v3">
+                            <h3 data-i18n="arch_block4_title">Tamper-Proof Audit Logs</h3>
+                            <p data-i18n="arch_block4_desc">Every user action is automatically recorded with timestamps, user IDs, and action details. Protected log integrity strengthens regulatory compliance and traceability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero-fullscreen space-hero">
+            <div class="hero-bg-image space-bg"></div>
+            
+            <div class="tech-scan-background-engine">
+                <div class="tile-grid-container" id="tile-grid-container">
+                </div>
+                <div class="scan-line" id="sync-scan-line"></div>
+            </div>
+
+            <div class="container hero-foreground">
+                <div class="space-hero-centered-content">
+                    <div class="hero-content centered">
+                        <div class="counter-display-box" id="counter-trigger">
+                            <div class="counter-number-wrapper">
+                                <span class="counter-value" id="face-mesh-counter">0</span>
+                            </div>
+                        </div>
+
+                        <h1 class="reveal-text" data-i18n="mesh_title">468-Point AI Auto Detection &<br>Batch Processing</h1>
+                        <p class="reveal-text-sub" data-i18n="mesh_desc">Google MediaPipe Face Mesh automatically detects 468 facial landmarks, and the OpenCV-based masking engine applies precise de-identification. With multithreaded batch processing, you can mask and encrypt an entire visit's photos in a single command.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Workflow Automation Section (Research Style) -->
+        <section class="workflow-section-v2">
+            <div class="container workflow-container-v2">
+                <div class="workflow-left-v2">
+                    <h2 class="workflow-title-v2" data-i18n="workflow_title">From Consent to Documentation.<br>Automatically</h2>
+                    <p class="workflow-desc-v2" data-i18n="workflow_desc">
+                        LolaVision's intelligent automation engine streamlines complex medical documentation from e-consent to audit logs. Empowering clinics with a paperless, secure, and globally-ready workflow.
+                    </p>
+                </div>
+                <div class="workflow-right-v2">
+                    <div class="workflow-list-v2">
+                        <!-- Item 1: e-Consent -->
+                        <div class="workflow-item-v2">
+                            <div class="workflow-icon-v2 icon-bg-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                            </div>
+                            <div class="workflow-info-v2">
+                                <h3 data-i18n="wf_item1_title">e-Consent Automation</h3>
+                                <p data-i18n="wf_item1_desc">Automatically captures QR-based and handwritten signatures and generates PDFs instantly.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Audit -->
+                        <div class="workflow-item-v2">
+                            <div class="workflow-icon-v2 icon-bg-purple">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1L9 9l-8 3 8 3 3 8 3-8 8-3-8-3-3-8z"/></svg>
+                            </div>
+                            <div class="workflow-info-v2">
+                                <h3 data-i18n="wf_item2_title">Automated Document Generation</h3>
+                                <p data-i18n="wf_item2_desc">Creates ready-to-store documents from patient data and signature inputs.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3: Multi-language -->
+                        <div class="workflow-item-v2">
+                            <div class="workflow-icon-v2 icon-bg-amber">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            </div>
+                            <div class="workflow-info-v2">
+                                <h3 data-i18n="wf_item3_title">Multi-language Documents</h3>
+                                <p data-i18n="wf_item3_desc">Automatically generates documents in Korean and English for diverse clinical environments.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 4: Records -->
+                        <div class="workflow-item-v2">
+                            <div class="workflow-icon-v2 icon-bg-blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-4H6v-2h12v2z"/></svg>
+                            </div>
+                            <div class="workflow-info-v2">
+                                <h3 data-i18n="wf_item4_title">Visit Records & Image Management</h3>
+                                <p data-i18n="wf_item4_desc">Manages visit records with procedure images to build a complete clinical history. Scanned consent forms can be stored and managed together.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- NEW AUDIT SECTION: Optimized Bento Grid -->
+        <section class="audit-bento-section" id="audit-traceability">
+            <div class="container">
+                <!-- Bento Header -->
+                <div class="bento-header-v2">
+                    <div class="bento-title-box">
+                        <h2 class="bento-main-title" data-i18n="bento_title">모든 기록은 추적 가능합니다</h2>
+                    </div>
+                    <div class="bento-desc-box">
+                        <p class="bento-main-desc" data-i18n="bento_desc">
+                            Lolavision은 환자 데이터, 의료 이미지, 동의서, 시스템 활동까지 모든 주요 작업 이력을 자동으로 기록합니다. 각 기록에는 시간, 사용자, 작업 내용이 함께 저장되며, 데이터 생성부터 수정, 조회, 삭제까지 전체 흐름을 빠짐없이 추적할 수 있습니다. 이를 통해 의료기관은 문제 발생 시 정확한 원인 파악과 명확한 책임 구분이 가능한 환경을 구축할 수 있습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bento Grid Container: 3-Card Layout -->
+                <div class="bento-grid-v2">
+                    <!-- 1. Left: Large White Card (History Ecosystem) -->
+                    <div class="bento-card-v2 card-white card-tall">
+                        <div class="card-content-v2">
+                            <div class="card-tag-v2 dark bento-title-match" style="display: flex; align-items: center; gap: 10px;">
+                                <img src="icon1.png" alt="" style="width: 30px; height: 30px; object-fit: contain;">
+                                <span data-i18n="bento_card1_title">통합진료 이력</span>
+                            </div>
+                             <div class="history-curved-visual">
+                                 <svg width="100%" height="280" viewBox="0 0 625 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                     <!-- Main Staircase Lines (Pure Abstract) -->
+                                     <line x1="0" y1="230" x2="220" y2="230" stroke="#000" stroke-width="3.5" />
+                                     <line x1="135" y1="155" x2="355" y2="155" stroke="#000" stroke-width="3.5" />
+                                     <line x1="270" y1="80" x2="490" y2="80" stroke="#000" stroke-width="3.5" />
+                                     <line x1="405" y1="5" x2="625" y2="5" stroke="#000" stroke-width="5" />
+                                 </svg>
+                            </div>
+                        </div>
+                        <div class="card-footer-v2 dark">
+                            <p data-i18n="bento_card1_desc">환자 방문 기록, 시술 이미지, 동의서, 변경 이력이 하나의 흐름 안에서 통합 관리됩니다. 각 진료 단계에서 생성된 데이터가 연결되어 환자의 전체 진료 히스토리를 연속적으로 확인할 수 있습니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Right Top: Green Card (Security) -->
+                    <div class="bento-card-v2 card-green relative-card">
+                        <div class="card-content-v2 flex-col">
+                            <div class="card-tag-v2 dark bento-title-match" style="display: flex; align-items: center; gap: 10px;">
+                                <img src="icon2.png" alt="" style="width: 30px; height: 30px; object-fit: contain;">
+                                <span data-i18n="bento_card2_title">변조 방지 기록</span>
+                            </div>
+                            <!-- Top Right Square Segments (Optimized Size) -->
+                            <div class="bento-custom-icon-tr">
+                                 <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                     <!-- Fragmented Square with open corners -->
+                                     <line x1="25" y1="15" x2="75" y2="15" stroke="#000" stroke-width="3.5" />
+                                     <line x1="25" y1="85" x2="75" y2="85" stroke="#000" stroke-width="3.5" />
+                                     <line x1="15" y1="25" x2="15" y2="75" stroke="#000" stroke-width="3.5" />
+                                     <line x1="85" y1="25" x2="85" y2="75" stroke="#000" stroke-width="3.5" />
+                                 </svg>
+                             </div>
+                        </div>
+                        <div class="card-footer-v2 dark">
+                            <p data-i18n="bento_card2_desc">모든 기록은 임의 수정 및 삭제가 불가능하도록 보호됩니다. 로그 위변조를 방지하여 데이터 신뢰성을 유지합니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Right Bottom: Sky Blue Card (User Tracking) -->
+                    <div class="bento-card-v2 card-sky-blue relative-card">
+                        <div class="card-content-v2 flex-col">
+                            <div class="card-tag-v2 dark bento-title-match" style="display: flex; align-items: center; gap: 10px; font-size: 1.15rem;">
+                                <img src="icon3.png" alt="" style="width: 30px; height: 30px; object-fit: contain;">
+                                <span data-i18n="bento_card3_title">사용자 단위 추적</span>
+                            </div>
+                            
+                             <div class="bento-custom-icon-tr">
+                                 <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                     <!-- Stylized Crosshair matching the user reference -->
+                                     <line x1="10" y1="50" x2="42" y2="50" stroke="#000" stroke-width="3.5" />
+                                     <line x1="58" y1="50" x2="90" y2="50" stroke="#000" stroke-width="3.5" />
+                                     <line x1="50" y1="10" x2="50" y2="42" stroke="#000" stroke-width="3.5" />
+                                     <line x1="50" y1="58" x2="50" y2="90" stroke="#000" stroke-width="3.5" />
+                                 </svg>
+                             </div>
+                        </div>
+                        <div class="card-footer-v2">
+                            <p data-i18n="bento_card3_desc">모든 작업은 사용자 단위로 기록됩니다. 누가 언제 어떤 작업을 수행했는지 명확하게 확인할 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New: Scrollytelling Privacy Section -->
+        <section class="scrolly-privacy-section">
+            <div class="sticky-wrapper">
+                <div class="container scrolly-container">
+                    <div class="scrolly-content">
+                        <div class="scrolly-main-text">
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">&ldquo;</span><span class="scrolly-word">In</span> <span class="scrolly-word">a</span> <span class="scrolly-word">world</span> <span class="scrolly-word">where</span> <span class="scrolly-word">privacy</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">feels</span> <span class="scrolly-word">increasingly</span> <span class="scrolly-word">fragile,</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">LolaVision</span> <span class="scrolly-word">allows</span> <span class="scrolly-word">your</span> <span class="scrolly-word">clinic</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">to</span> <span class="scrolly-word">clearly</span> <span class="scrolly-word">demonstrate</span> <span class="scrolly-word">to</span> <span class="scrolly-word">patients</span> <span class="scrolly-word">worldwide</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">that</span> <span class="scrolly-word">it</span> <span class="scrolly-word">is</span> <span class="scrolly-word">a</span> <span class="scrolly-word">place</span> <span class="scrolly-word">that</span> <span class="scrolly-word">genuinely</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">and</span> <span class="scrolly-word">thoroughly</span> <span class="scrolly-word">protects</span> <span class="scrolly-word">personal</span> <span class="scrolly-word">information.</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">That</span> <span class="scrolly-word">trust</span> <span class="scrolly-word">is</span> <span class="scrolly-word">far</span> <span class="scrolly-word">more</span> <span class="scrolly-word">than</span> <span class="scrolly-word">a</span> <span class="scrolly-word">simple</span> <span class="scrolly-word">promise,</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">it</span> <span class="scrolly-word">becomes</span> <span class="scrolly-word">a</span> <span class="scrolly-word">powerful</span> <span class="scrolly-word">and</span> <span class="scrolly-word">distinctive</span>
+                            </div>
+                            <div class="scrolly-paragraph">
+                                <span class="scrolly-word">marketing</span> <span class="scrolly-word">advantage.</span><span class="scrolly-word">&rdquo;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+    </main>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta-section">
+        <div class="container cta-container-v2">
+            <h2 class="cta-heading-v2" data-i18n="cta_headline">Your Clinic Deserves Better.</h2>
+            <div class="cta-link-group">
+                <a href="#" class="cta-link"><span data-i18n="cta_request">Request a Consultation</span> <span class="arrow">→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="simple-footer">
+        <div class="container">
+            <div class="footer-center">
+                <div class="footer-copyright">
+                    <span>© 2026 LOLAVISION. All Rights Reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20240427.1"></script>
+</body>
+</html>
